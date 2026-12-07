@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\BakingClassController;
 
 Route::get('/', function () {
     return view('home');
@@ -25,4 +26,6 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/', function () {
         return view('admin.dashboard');
     })->name('dashboard');
+    Route::resource('classes', BakingClassController::class)
+        ->parameters(['classes' => 'bakingClass']);
 });

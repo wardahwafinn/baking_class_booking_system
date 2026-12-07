@@ -25,4 +25,13 @@ class BakingClass extends Model
     {
         return $this->hasMany(Schedule::class);
     }
+    // Uploaded photo, or a placeholder showing the class name
+    public function imageUrl(): string
+    {
+        if ($this->image) {
+            return asset('storage/' . $this->image);
+        }
+
+        return 'https://placehold.co/600x400?text=' . urlencode((string) $this->name);
+    }
 }

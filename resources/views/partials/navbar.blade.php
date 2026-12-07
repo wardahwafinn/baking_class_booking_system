@@ -16,8 +16,12 @@
                 @auth
                     @if (auth()->user()->isAdmin())
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.*') ? 'active' : '' }}"
-                               href="{{ route('admin.dashboard') }}">Admin</a>
+                            <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
+                            href="{{ route('admin.dashboard') }}">Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.classes.*') ? 'active' : '' }}"
+                            href="{{ route('admin.classes.index') }}">Classes</a>
                         </li>
                     @endif
                 @endauth
