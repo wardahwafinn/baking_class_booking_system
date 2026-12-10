@@ -23,6 +23,10 @@
                             <a class="nav-link {{ request()->routeIs('admin.classes.*') ? 'active' : '' }}"
                             href="{{ route('admin.classes.index') }}">Classes</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.schedules.*') ? 'active' : '' }}"
+                            href="{{ route('admin.schedules.index') }}">Schedule</a>
+                        </li>
                     @endif
                 @endauth
             </ul>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\BakingClassController;
+use App\Http\Controllers\Admin\ScheduleController;
 
 Route::get('/', function () {
     return view('home');
@@ -28,4 +29,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     })->name('dashboard');
     Route::resource('classes', BakingClassController::class)
         ->parameters(['classes' => 'bakingClass']);
+    Route::resource('schedules', ScheduleController::class)->except('show');
 });

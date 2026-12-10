@@ -34,14 +34,17 @@ class Schedule extends Model
         return $this->hasMany(Booking::class);
     }
 
-    // Seats left = capacity - seats held by pending or confirmed bookings
-    public function seatsLeft(): int
+    // Seats held by pending or confirmed bookings
+    public function bookedSeats(): int
     {
-        $taken = (int) $this->bookings()
+        return (int) $this->bookings()
             ->whereIn('status', ['pending', 'confirmed'])
             ->sum('pax');
+    }
 
-        return max(0, $this->capacity - $taken);
+    public function seatsLeft(): int
+    {
+        return max(0, $this->capacity - $this->bookedSeats());
     }
 
     public function timeLabel(): string
